@@ -1,0 +1,62 @@
+# Calidad del código en cada push a main:
+#   1. Linting: ESLint (errores y malas prácticas) y Prettier (formato).
+#   2. Pruebas unitarias e integradas: Jest + React Testing Library + MSW, con
+#      cobertura (si baja del umbral de jest.config.js, el flujo falla).
+#   3. Pruebas E2E con Cypress sobre la app levantada con Vite (instrumentada)
+#      y su cobertura de código, que debe superar el 50 %.
+name: Calidad
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  calidad:
+    # Versión fija de Ubuntu: el entorno no cambia sin aviso cuando GitHub
+    # mueve "ubuntu-latest" a una versión nueva.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Linting (ESLint)
+        run: npm run lint
+      - name: Formato (Prettier)
+        run: npm run format:check
+
+      - name: Pruebas unitarias con cobertura (Jest + RTL + MSW)
+        run: npm run test:coverage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cobertura
+          path: coverage/
+          retention-days: 14
+
+      - name: Pruebas E2E (Cypress)
+        # Mismo método que `npm run test:e2e` en un equipo: start-server-and-test
+        # levanta Vite en 127.0.0.1:5173, espera a que responda, corre Cypress
+        # en Chrome y apaga el servidor. (La espera de cypress-io/github-action@v6
+        # fallaba de inmediato con "Socket closed before the connection was established".)
+        run: npm run test:e2e:ci
+      - name: Cobertura E2E (más del 50 %)
+        run: npm run cobertura:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cobertura-e2e
+          path: coverage-e2e/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cypress-capturas
+          path: cypress/screenshots/
+          retention-days: 14
