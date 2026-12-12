@@ -1,0 +1,11 @@
+{
+  // Al guardar: ESLint corrige lo que puede (reglas propias incluidas) y Prettier da formato.
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "always"
+  },
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "eslint.validate": ["javascript", "javascriptreact"],
+  "eslint.useFlatConfig": true,
+  "files.eol": "\n"
+}

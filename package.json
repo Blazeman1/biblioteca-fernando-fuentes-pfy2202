@@ -1,0 +1,92 @@
+{
+  "name": "biblioteca-fernando-fuentes-pfy2202",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "start:e2e": "vite --mode cobertura --host 127.0.0.1 --port 5173 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "cy:open": "cypress open --e2e",
+    "cy:run": "cypress run --e2e",
+    "test:e2e": "start-server-and-test start:e2e http://127.0.0.1:5173 cy:run:e2e",
+    "cy:run:e2e": "cypress run --e2e --config baseUrl=http://127.0.0.1:5173",
+    "test:e2e:ci": "start-server-and-test start:e2e http://127.0.0.1:5173 cy:run:ci",
+    "cy:run:ci": "cypress run --e2e --browser chrome --config baseUrl=http://127.0.0.1:5173",
+    "verificar": "npm run lint && npm run format:check && npm run test:coverage && npm run test:e2e && npm run cobertura:e2e",
+    "cobertura:e2e": "node scripts/verificar-cobertura-e2e.js"
+  },
+  "dependencies": {
+    "@apollo/client": "^4.0.9",
+    "@reduxjs/toolkit": "^2.16.0",
+    "graphql": "^16.11.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-redux": "^9.3.1",
+    "react-router-dom": "^7.18.5"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@babel/preset-env": "^7.29.0",
+    "@babel/preset-react": "^7.28.5",
+    "@eslint/js": "^9.25.0",
+    "@testing-library/cypress": "^10.1.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "autoprefixer": "^10.4.21",
+    "babel-jest": "^30.5.2",
+    "cypress": "^16.4.0",
+    "eslint": "^9.25.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-cypress": "^6.4.4",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "identity-obj-proxy": "^3.0.0",
+    "istanbul-lib-coverage": "^3.2.2",
+    "istanbul-lib-report": "^3.0.1",
+    "istanbul-reports": "^3.2.0",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "jest-fixed-jsdom": "^0.0.11",
+    "msw": "^2.15.0",
+    "postcss": "^8.5.6",
+    "prettier": "^3.10.1",
+    "start-server-and-test": "^3.0.13",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.3.5",
+    "vite-plugin-istanbul": "^7.2.1"
+  },
+  "description": "Lecturas para Todos: gestión y visualización de préstamos de una biblioteca con React, React Router, Redux Toolkit, Tailwind, REST y GraphQL simulados con MSW; pruebas con Jest + RTL y Cypress — PFY2202 EFT",
+  "author": "Fernando Fuentes Allende",
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  },
+  "overrides": {
+    "glob": "^14.0.6",
+    "test-exclude": {
+      "minimatch": "^11.0.10"
+    }
+  },
+  "browserslist": [
+    "defaults",
+    "Firefox ESR",
+    "Safari >= 15",
+    "iOS >= 15"
+  ]
+}

@@ -1,0 +1,9 @@
+dist
+coverage
+node_modules
+public/mockServiceWorker.js
+package-lock.json
+cypress/screenshots
+cypress/videos
+*.md
+coverage-e2e
